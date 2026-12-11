@@ -26,15 +26,50 @@ mod web {
     const LOADING_ID: &str = "cadcraft_loading";
 
     /// The app, the files File > Open… and drag and drop read for it in the background, the
-    /// page embedding it (`?host=parent`), and the browser's `prefers-reduced-motion` (it stays
-    /// live, so View ▸ Accessibility ▸ Animation Effects ▸ Use System Setting follows a change).
-    struct Shell(CadApp, crate::upload::Inbox, Option<(crate::host::Bridge, crate::host::DirtyReport)>, Option<web_sys::MediaQueryList>);
+    /// page embedding it (`?host=parent`), the browser's `prefers-reduced-motion` (it stays
+    /// live, so View ▸ Accessibility ▸ Animation Effects ▸ Use System Setting follows a change),
+    /// and the drawing area's size while the sample is fitted to it (`fit_sample`).
+    struct Shell(CadApp, crate::upload::Inbox, Option<(crate::host::Bridge, crate::host::DirtyReport)>, Option<web_sys::MediaQueryList>, Option<Option<egui::Vec2>>);
+
+    impl Shell {
+        /// Kojalytics: the sample drawing fits the drawing area until the visitor first touches,
+        /// scrolls or types. A phone's browser settles its height after the first frames (its
+        /// toolbars, the website's bar), and a fit from the first frame then leaves the drawing
+        /// wider than the area.
+        fn fit_sample(&mut self, ctx: &egui::Context) {
+            let Some(last) = &mut self.4 else { return };
+            let touched = ctx.input(|i| {
+                i.pointer.any_down()
+                    || i.zoom_delta() != 1.0
+                    || i.events.iter().any(|e| {
+                        // A finger down or moving; not the cancelled touch `phone::announce_touch`
+                        // sends on the first frame.
+                        matches!(
+                            e,
+                            egui::Event::Key { .. }
+                                | egui::Event::Text(_)
+                                | egui::Event::MouseWheel { .. }
+                                | egui::Event::Touch { phase: egui::TouchPhase::Start | egui::TouchPhase::Move, .. }
+                        )
+                    })
+            });
+            if touched {
+                self.4 = None;
+            } else if let Some(size) = self.0.canvas.rect.map(|r| r.size())
+                && *last != Some(size)
+            {
+                *last = Some(size);
+                self.0.canvas.zoom_pending = true;
+            }
+        }
+    }
 
     impl eframe::App for Shell {
         fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
             self.1.take_dropped(ctx);
             self.1.drain(&mut self.0);
             self.0.system_animations = self.3.as_ref().map(|reduced| !reduced.matches());
+            self.fit_sample(ctx);
             self.0.logic(ctx);
             if let Some((bridge, reported)) = &self.2 {
                 bridge.report_dirty(&self.0, reported);
@@ -149,7 +184,8 @@ mod web {
                             app.set_wgpu(rs, None);
                         }
                         // Kojalytics: a visit opens the sample drawing, ready to try (`?blank`: none).
-                        if app_bridge.is_none() && !query().contains("blank") {
+                        let sample = app_bridge.is_none() && !query().contains("blank");
+                        if sample {
                             let _ = app.run("ui.sample", serde_json::json!({}));
                         }
                         // No paths on the web: OPEN asks the browser's file picker, which reads the
@@ -166,7 +202,7 @@ mod web {
                             (bridge, crate::host::DirtyReport::default())
                         });
                         let reduced_motion = web_sys::window().and_then(|w| w.match_media("(prefers-reduced-motion: reduce)").ok().flatten());
-                        Ok(Box::new(Shell(app, inbox, host, reduced_motion)))
+                        Ok(Box::new(Shell(app, inbox, host, reduced_motion, sample.then_some(None))))
                     }),
                 )
                 .await;
