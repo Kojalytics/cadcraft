@@ -500,6 +500,20 @@ pub fn show(app: &mut CadApp, ui: &mut egui::Ui, canvas: Rect) {
     if blink {
         p.line_segment([pos2(x + gw + 1.0, bar.top() + 5.0), pos2(x + gw + 1.0, bar.bottom() - 5.0)], Stroke::new(1.0, t.text));
     }
+    // A touch screen's keyboard comes up only for text egui knows of: the bar takes the typing
+    // whenever no field has the focus (its history chevron aside).
+    #[cfg(target_arch = "wasm32")]
+    if ui.input(|i| i.has_touch_screen()) && !ui.ctx().egui_wants_keyboard_input() {
+        let cursor_rect = Rect::from_min_max(pos2(x + gw + 1.0, bar.top() + 5.0), pos2(x + gw + 2.0, bar.bottom() - 5.0));
+        ui.ctx().output_mut(|o| {
+            o.ime = Some(egui::output::IMEOutput {
+                purpose: egui::IMEPurpose::Normal,
+                rect: bar.with_max_x(bar.right() - 28.0),
+                cursor_rect,
+                should_interrupt_composition: false,
+            })
+        });
+    }
     // History chevron.
     crate::icons::paint(
         &p,

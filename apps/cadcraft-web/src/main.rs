@@ -41,7 +41,7 @@ mod web {
             }
         }
         fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
-            crate::phone::announce_touch(raw);
+            crate::phone::announce_touch(ctx, raw);
             crate::phone::two_finger_pan(ctx, raw);
             self.0.raw_input_hook(raw);
             cadcraft_ui_egui::cmdline::capture_tab(ctx, raw);

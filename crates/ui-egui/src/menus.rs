@@ -579,9 +579,13 @@ pub fn menu_bar(app: &mut CadApp, ui: &mut egui::Ui) {
                     }
                 });
             };
-            // Narrow windows (phones) reach the menus past the right edge by scrolling the bar.
+            // Narrow windows (phones) reach the menus past the right edge by scrolling the bar (no
+            // scroll bar: on a bar this low it covers the names).
             if ui.available_width() < 700.0 {
-                egui::ScrollArea::horizontal().id_salt("menubar_small").show(ui, bar);
+                egui::ScrollArea::horizontal()
+                    .id_salt("menubar_small")
+                    .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
+                    .show(ui, bar);
             } else {
                 bar(ui);
             }
