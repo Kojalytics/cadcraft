@@ -70,8 +70,8 @@ pub fn title_and_toolbar(app: &mut CadApp, ui: &mut egui::Ui) {
         let r = ui.max_rect();
         if title_h > 0.0 {
             let title = match app.session.state() {
-                Ok(st) if !app.ui.start_tab => format!("CADKoja      {}{}", st.title, if st.title.contains('.') { "" } else { ".dwg" }),
-                _ => format!("CADKoja      {}", crate::tl!("Start")),
+                Ok(st) if !app.ui.start_tab => format!("Koja CAD      {}{}", st.title, if st.title.contains('.') { "" } else { ".dwg" }),
+                _ => format!("Koja CAD      {}", crate::tl!("Start")),
             };
             // Centred on the traffic lights' centre line (the row's middle): with the system font
             // the capitals' middle is the text box's middle, so no optical nudge.
@@ -406,9 +406,12 @@ pub fn status_bar(app: &mut CadApp, ui: &mut egui::Ui) {
         }
         let clip = Rect::from_min_max(r.min, pos2(limit.max(r.left()), r.bottom()));
         let tp = p.with_clip_rect(clip);
+        // Narrow windows (phones) without room for the Model tab show no layout tabs, whose "+"
+        // would land on the toggles; the layout list button still switches layouts.
+        let no_tabs = r.width() < 700.0 && limit - x < widths.first().copied().unwrap_or(0.0);
         let mut switch = None;
         for (i, (name, (g, cut))) in tabs.iter().zip(labels).enumerate() {
-            if i > 0 && !shown.contains(&(i - 1)) {
+            if no_tabs || (i > 0 && !shown.contains(&(i - 1))) {
                 continue;
             }
             let w = g.size().x + 26.0;
@@ -443,7 +446,7 @@ pub fn status_bar(app: &mut CadApp, ui: &mut egui::Ui) {
             }
         }
         // The layouts that didn't fit, behind a button after the last tab shown.
-        let more = hidden.then(|| {
+        let more = (hidden && !no_tabs).then(|| {
             let mr = Rect::from_min_size(pos2(x + 2.0, r.top() + 5.0), vec2(16.0, 16.0));
             let resp = ui.interact(mr, ui.id().with("layout_more"), Sense::click());
             if resp.hovered() {
@@ -520,10 +523,13 @@ pub fn start_page(app: &mut CadApp, ui: &mut egui::Ui) {
     let t = Tokens::get();
     let r = ui.max_rect();
     let p = ui.painter().clone();
-    let left = Rect::from_min_size(r.min, vec2(300.0, r.height()));
+    // Narrow windows (phones): the buttons on top and Recent below them, both the full width.
+    let narrow = r.width() < 640.0;
+    let left = if narrow { Rect::from_min_size(r.min, vec2(r.width(), 330.0)) } else { Rect::from_min_size(r.min, vec2(300.0, r.height())) };
     p.rect_filled(left, 0.0, t.chrome_dark);
-    p.rect_filled(Rect::from_min_max(pos2(left.right(), r.top()), r.max), 0.0, t.chrome);
-    p.text(pos2(left.left() + 34.0, left.top() + 70.0), egui::Align2::LEFT_CENTER, crate::tl!("CADKoja"), egui::FontId::proportional(28.0), t.text);
+    let rest = if narrow { pos2(r.left(), left.bottom()) } else { pos2(left.right(), r.top()) };
+    p.rect_filled(Rect::from_min_max(rest, r.max), 0.0, t.chrome);
+    p.text(pos2(left.left() + 34.0, left.top() + 70.0), egui::Align2::LEFT_CENTER, crate::tl!("Koja CAD"), egui::FontId::proportional(28.0), t.text);
     p.text(
         pos2(left.left() + 34.0, left.top() + 98.0),
         egui::Align2::LEFT_CENTER,
@@ -543,7 +549,11 @@ pub fn start_page(app: &mut CadApp, ui: &mut egui::Ui) {
         }
         y += 44.0;
     }
-    let main = Rect::from_min_max(pos2(left.right() + 36.0, r.top() + 40.0), r.max);
+    let main = if narrow {
+        Rect::from_min_max(pos2(r.left() + 34.0, left.bottom() + 28.0), r.max)
+    } else {
+        Rect::from_min_max(pos2(left.right() + 36.0, r.top() + 40.0), r.max)
+    };
     p.text(main.min, egui::Align2::LEFT_TOP, crate::tl!("Recent"), egui::FontId::proportional(22.0), t.text);
     let mut recent = None;
     let mut y = main.top() + 44.0;

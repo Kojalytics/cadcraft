@@ -36,14 +36,14 @@ impl NativeMenu {
         let language = app.language();
         let mut submenus = Vec::new();
         let mut counter = 0usize;
-        let app_menu = Submenu::new("CADKoja", true);
-        let about = MenuItem::with_id("cc-about", i18n::tr(language, "About CADKoja"), true, None);
+        let app_menu = Submenu::new("Koja CAD", true);
+        let about = MenuItem::with_id("cc-about", i18n::tr(language, "About Koja CAD"), true, None);
         let predefined = vec![
             ("Services", PredefinedMenuItem::services(Some(i18n::tr(language, "Services")))),
-            ("Hide CADKoja", PredefinedMenuItem::hide(Some(i18n::tr(language, "Hide CADKoja")))),
+            ("Hide Koja CAD", PredefinedMenuItem::hide(Some(i18n::tr(language, "Hide Koja CAD")))),
             ("Hide Others", PredefinedMenuItem::hide_others(Some(i18n::tr(language, "Hide Others")))),
             ("Show All", PredefinedMenuItem::show_all(Some(i18n::tr(language, "Show All")))),
-            ("Quit CADKoja", PredefinedMenuItem::quit(Some(i18n::tr(language, "Quit CADKoja")))),
+            ("Quit Koja CAD", PredefinedMenuItem::quit(Some(i18n::tr(language, "Quit Koja CAD")))),
         ];
         // The Mac place for preferences: CADCraft ▸ Settings… (⌘,) opens the Options dialog.
         let settings = MenuItem::with_id("cc-settings", i18n::tr(language, "Settings..."), true, accel("Cmd+Comma"));
@@ -54,7 +54,7 @@ impl NativeMenu {
                 let _ = app_menu.append(&PredefinedMenuItem::separator());
             }
         }
-        items.insert("cc-about".into(), ("ui.dialog.about".into(), "About CADKoja".into(), about));
+        items.insert("cc-about".into(), ("ui.dialog.about".into(), "About Koja CAD".into(), about));
         items.insert("cc-settings".into(), ("options".into(), "Settings...".into(), settings));
         let _ = menu.append(&app_menu);
         for (title, entries) in menus::tree(app) {

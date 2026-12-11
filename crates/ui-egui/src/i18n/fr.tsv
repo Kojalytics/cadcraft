@@ -1,6 +1,6 @@
-# CADKoja French interface catalog — original translations by @pechnikov2026-star.
+# Koja CAD French interface catalog — original translations by @pechnikov2026-star.
 # License: MIT OR Apache-2.0 (the repository LICENSE-MIT and LICENSE-APACHE).
-# Written from CADKoja's English strings; no proprietary translations were copied.
+# Written from Koja CAD's English strings; no proprietary translations were copied.
 # UTF-8: context<TAB>English source<TAB>French translation.
 # Empty context = ordinary label; @plural = one|other forms with {n}.
 # Command IDs, typed keywords, technology/product names and user data stay unchanged.
@@ -28,7 +28,7 @@
 	= Equals	= Égal à
 	> Greater than	> Supérieur à
 	About	À propos
-	About CADKoja	À propos de CADKoja
+	About Koja CAD	À propos de Koja CAD
 	Absolute	Absolu
 	Add Leader	Ajouter un repère
 	Align	Aligner
@@ -83,7 +83,7 @@
 	ByBlock	DuBloc
 	ByColor	Par couleur
 	ByLayer	DuCalque
-	CADKoja Help	Aide de CADKoja
+	Koja CAD Help	Aide de Koja CAD
 	Cancel	Annuler
 	Cartesian (x, y)	Cartésien (x, y)
 	Center	Centre
@@ -585,7 +585,7 @@
 	Quick Select Properties	Propriétés de la sélection rapide
 	Quick Select...	Sélection rapide...
 	QuickCalc	Calculatrice rapide
-	Quit CADKoja	Quitter CADKoja
+	Quit Koja CAD	Quitter Koja CAD
 	Radius	Rayon
 	Raster Image	Image raster
 	Ray	Rayon
@@ -994,7 +994,7 @@
 @plural	{n} contributor	{n} contributeur|{n} contributeurs
 	Drawing as bytes	Dessin sous forme d'octets
 	Services	Services
-	Hide CADKoja	Masquer CADKoja
+	Hide Koja CAD	Masquer Koja CAD
 	Hide Others	Masquer les autres
 	Accessibility	Accessibilité
 	Show System Cursor	Afficher le curseur système

@@ -62,15 +62,15 @@ pub const UI_COMMANDS: &[(&str, &str, &[&str], Option<&str>)] = &[
     ("ui.dialog.qselect", "Quick Select...", &[], None),
     ("ui.dialog.parameters", "Parameters Manager", &["Window", "Parameters Manager"], None),
     ("ui.dialog.dsettings", "Drafting Settings...", &[], None),
-    ("ui.dialog.about", "About CADKoja", &["Help", "About CADKoja"], None),
-    ("ui.dialog.commands", "Command Reference", &["Help", "CADKoja Help"], Some("F1")),
+    ("ui.dialog.about", "About Koja CAD", &["Help", "About Koja CAD"], None),
+    ("ui.dialog.commands", "Command Reference", &["Help", "Koja CAD Help"], Some("F1")),
     ("ui.toggle.history", "Command History", &["Window", "Command History"], Some("F2")),
     ("ui.cmdline.lines", "Command Line History Lines", &[], None),
     ("ui.cmdline.clear", "Clear Command History", &[], None),
     ("ui.dialog.language", "Interface Language", &["Edit", "Interface Language"], None),
     ("ui.language", "Language", &[], None),
     ("ui.noop", "", &[], None),
-    ("ui.quit", "Quit CADKoja", &[], Some("Cmd+Q")),
+    ("ui.quit", "Quit Koja CAD", &[], Some("Cmd+Q")),
 ];
 
 pub fn is_ui_command(id: &str) -> bool {
@@ -568,15 +568,23 @@ pub fn menu_bar(app: &mut CadApp, ui: &mut egui::Ui) {
     egui::Panel::top("cc_menubar").exact_size(22.0).frame(egui::Frame::NONE.fill(t.chrome_dark).inner_margin(egui::Margin::symmetric(6, 0))).show(
         ui,
         |ui| {
-            egui::MenuBar::new().ui(ui, |ui| {
-                for (name, entries) in &tree {
-                    ui.menu_button(crate::i18n::menu(name), |ui| {
-                        for e in entries {
-                            entry_ui(ui, e, &mut clicked);
-                        }
-                    });
-                }
-            });
+            let mut bar = |ui: &mut egui::Ui| {
+                egui::MenuBar::new().ui(ui, |ui| {
+                    for (name, entries) in &tree {
+                        ui.menu_button(crate::i18n::menu(name), |ui| {
+                            for e in entries {
+                                entry_ui(ui, e, &mut clicked);
+                            }
+                        });
+                    }
+                });
+            };
+            // Narrow windows (phones) reach the menus past the right edge by scrolling the bar.
+            if ui.available_width() < 700.0 {
+                egui::ScrollArea::horizontal().id_salt("menubar_small").show(ui, bar);
+            } else {
+                bar(ui);
+            }
         },
     );
     if let Some(id) = clicked {

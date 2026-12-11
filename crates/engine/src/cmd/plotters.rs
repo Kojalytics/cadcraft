@@ -137,9 +137,9 @@ const MAX_DEVICES: usize = 1000;
 
 /// The built-in devices: name, output, description.
 const BUILTIN: [(&str, PlotOutput, &str); 3] = [
-    ("CADKoja PDF", PlotOutput::Pdf, "Vector PDF"),
-    ("CADKoja PNG", PlotOutput::Png, "Raster PNG image"),
-    ("CADKoja SVG", PlotOutput::Svg, "Vector SVG image"),
+    ("Koja CAD PDF", PlotOutput::Pdf, "Vector PDF"),
+    ("Koja CAD PNG", PlotOutput::Png, "Raster PNG image"),
+    ("Koja CAD SVG", PlotOutput::Svg, "Vector SVG image"),
 ];
 
 /// A page setup's "no device" name.
@@ -549,7 +549,7 @@ fn run_plottermanager(_s: &mut Session, p: &Value) -> Result<Value> {
                         Some(o) => o.as_str().and_then(PlotOutput::parse).ok_or_else(|| bad(cmd, "`output` must be pdf, png or svg"))?,
                         None => PlotOutput::Pdf,
                     };
-                    let (b, o, _) = BUILTIN.iter().find(|(_, o, _)| *o == output).copied().unwrap_or(("CADKoja PDF", PlotOutput::Pdf, ""));
+                    let (b, o, _) = BUILTIN.iter().find(|(_, o, _)| *o == output).copied().unwrap_or(("Koja CAD PDF", PlotOutput::Pdf, ""));
                     builtin(b, o, "")
                 }
             };

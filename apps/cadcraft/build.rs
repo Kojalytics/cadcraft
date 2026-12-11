@@ -12,8 +12,8 @@ fn main() {
     if std::path::Path::new("../../assets/app-icon/cadcraft.ico").exists() {
         res.set_icon("../../assets/app-icon/cadcraft.ico");
     }
-    res.set("ProductName", "CADKoja")
-        .set("FileDescription", "CADKoja computer-aided design")
+    res.set("ProductName", "Koja CAD")
+        .set("FileDescription", "Koja CAD computer-aided design")
         .set("CompanyName", "Kojalytics")
         .set("LegalCopyright", "Copyright (c) 2026 ArtCraft Team and the CADCraft contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "cadcraft.exe")

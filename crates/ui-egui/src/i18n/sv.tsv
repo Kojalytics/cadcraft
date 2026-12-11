@@ -1,6 +1,6 @@
-# CADKoja Swedish interface catalog — original translations by the CADKoja contributors.
+# Koja CAD Swedish interface catalog — original translations by the Koja CAD contributors.
 # License: MIT OR Apache-2.0 (the repository LICENSE-MIT and LICENSE-APACHE).
-# Written from CADKoja's English strings; no proprietary translations were copied.
+# Written from Koja CAD's English strings; no proprietary translations were copied.
 # Clean room: every entry is written from the plain meaning of the English label in ordinary
 # computing vocabulary. No other product's Swedish interface, string table or terminology
 # database was consulted, and no other catalog is used as a source.
@@ -34,7 +34,7 @@
 	A drawing opened from a file keeps that file's format.	En ritning som öppnats från en fil behåller filens format.
 	A variable name starts with a letter and has only letters, digits and _	Ett variabelnamn börjar med en bokstav och innehåller bara bokstäver, siffror och _
 	About	Om
-	About CADKoja	Om CADKoja
+	About Koja CAD	Om Koja CAD
 	Absolute	Absolut
 	Add Current Scale	Lägg till aktuell skala
 	Add Leader	Lägg till hänvisningslinje
@@ -109,9 +109,9 @@
 	ByBlock	Enligt block
 	ByColor	Enligt färg
 	ByLayer	Enligt lager
-	CADKoja	CADKoja
-	CADKoja Help	Hjälp för CADKoja
-	CADKoja keeps these preferences, object snap modes and drafting toggles for your user account and restores them when it starts.	CADKoja sparar de här inställningarna, objektfästena och ritlägena för ditt användarkonto och återställer dem när programmet startar.
+	Koja CAD	Koja CAD
+	Koja CAD Help	Hjälp för Koja CAD
+	Koja CAD keeps these preferences, object snap modes and drafting toggles for your user account and restores them when it starts.	Koja CAD sparar de här inställningarna, objektfästena och ritlägena för ditt användarkonto och återställer dem när programmet startar.
 	Cancel	Avbryt
 	Cartesian (x, y)	Kartesisk (x, y)
 	Center	Centrum
@@ -793,7 +793,7 @@
 	Quick Select Properties	Egenskaper för snabbmarkering
 	Quick Select...	Snabbmarkering...
 	QuickCalc	Snabbkalkyl
-	Quit CADKoja	Avsluta CADKoja
+	Quit Koja CAD	Avsluta Koja CAD
 	Radius	Radie
 	Raster Image	Rasterbild
 	Ray	Stråle
@@ -1214,7 +1214,7 @@
 @plural	{n} contributor	{n} bidragsgivare|{n} bidragsgivare
 	Drawing as bytes	Ritningen som byte
 	Services	Tjänster
-	Hide CADKoja	Dölj CADKoja
+	Hide Koja CAD	Dölj Koja CAD
 	Hide Others	Dölj övriga
 	Accessibility	Tillgänglighet
 	Show System Cursor	Visa systemets muspekare

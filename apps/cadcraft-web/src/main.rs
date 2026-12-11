@@ -13,6 +13,8 @@
 pub mod download;
 #[cfg(target_arch = "wasm32")]
 mod host;
+#[cfg(target_arch = "wasm32")]
+mod phone;
 
 #[cfg(target_arch = "wasm32")]
 mod web {
@@ -127,6 +129,15 @@ mod web {
                         if let Some(prefs) = cc.storage.and_then(|s| s.get_string(cadcraft_ui_egui::PREFS_KEY)) {
                             app.load_prefs(&prefs);
                         }
+                        // Phones (`phone.rs`): a slightly smaller interface, and the drawing area
+                        // gets the width: Tool Sets and the Layers/Properties palettes start closed
+                        // (not saved). The Tool Bar's Properties button and Window ▸ Tool Sets open
+                        // them again.
+                        if crate::phone::is_phone() {
+                            cc.egui_ctx.set_zoom_factor(crate::phone::zoom());
+                            app.ui.show_toolsets = false;
+                            app.ui.show_palettes = false;
+                        }
                         // `?cpu`: no render state for the app, so the canvas draws with egui shapes.
                         if !crate::wants_cpu(&query())
                             && let Some(rs) = &cc.wgpu_render_state
@@ -163,7 +174,7 @@ mod web {
                 match result {
                     Ok(()) => el.remove(),
                     Err(e) => {
-                        el.set_inner_html(&format!("<p>CADKoja failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>"))
+                        el.set_inner_html(&format!("<p>Koja CAD failed to start: {e:?}</p><p>A browser with WebGPU or WebGL2 is required.</p>"))
                     }
                 }
             }
