@@ -5,14 +5,14 @@
   <id>com.kojalytics.cadcraft</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
-  <name>CADKoja</name>
+  <name>Koja CAD</name>
   <summary>Draft, dimension and plot 2D drawings</summary>
   <developer id="com.kojalytics">
     <name>Learning Machines LLC</name>
   </developer>
   <description>
     <p>
-      CADKoja is an open-source computer-aided design and drafting application with a familiar
+      Koja CAD is an open-source computer-aided design and drafting application with a familiar
       command line, object snaps, layers, dimensions, hatches and blocks. It opens and saves DXF
       and DWG drawings, exports SVG and PNG, and can be driven by AI agents over MCP.
     </p>

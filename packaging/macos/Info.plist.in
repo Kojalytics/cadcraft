@@ -7,9 +7,9 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>CADKoja</string>
+  <string>Koja CAD</string>
   <key>CFBundleName</key>
-  <string>CADKoja</string>
+  <string>Koja CAD</string>
   <key>CFBundleExecutable</key>
   <string>CADKoja</string>
   <key>CFBundleIdentifier</key>
@@ -43,9 +43,9 @@
   <key>NSRequiresAquaSystemAppearance</key>
   <false/>
   <key>NSHumanReadableCopyright</key>
-  <string>Copyright © the CADKoja authors. MIT OR Apache-2.0.</string>
+  <string>Copyright © the Koja CAD authors. MIT OR Apache-2.0.</string>
 
-  <!-- Drawing files CADKoja opens (declared here in case macOS has no type for them). -->
+  <!-- Drawing files Koja CAD opens (declared here in case macOS has no type for them). -->
   <key>UTImportedTypeDeclarations</key>
   <array>
     <dict>
@@ -91,7 +91,7 @@
       <key>LSItemContentTypes</key>
       <array><string>com.kojalytics.cadcraft.dxf</string></array>
       <key>CFBundleTypeIconFile</key>
-      <string>CADKoja</string>
+      <string>Koja CAD</string>
     </dict>
     <dict>
       <key>CFBundleTypeName</key>
@@ -103,7 +103,7 @@
       <key>LSItemContentTypes</key>
       <array><string>com.kojalytics.cadcraft.dwg</string></array>
       <key>CFBundleTypeIconFile</key>
-      <string>CADKoja</string>
+      <string>Koja CAD</string>
     </dict>
   </array>
 
