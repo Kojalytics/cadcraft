@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and package CADKoja for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
+# Build and package Koja CAD for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
 #
 #   $DIST/cadcraft-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
 #   $DIST/cadcraft-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
@@ -39,10 +39,10 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export CADCRAFT_MAINTAINER="${CADCRAFT_MAINTAINER:-CADKoja maintainers <cadcraft@storyteller.ai>}"
+export CADCRAFT_MAINTAINER="${CADCRAFT_MAINTAINER:-Koja CAD maintainers <cadcraft@storyteller.ai>}"
 BASENAME="cadcraft-$VERSION-linux-$ARCH"
 
-echo "==> CADKoja $VERSION for Linux $ARCH ($FORMATS)"
+echo "==> Koja CAD $VERSION for Linux $ARCH ($FORMATS)"
 
 if [ "$SKIP_BUILD" = 0 ]; then
   if [ -n "${CROSS_TARGET:-}" ]; then
